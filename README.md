@@ -4,6 +4,7 @@ Website of NumForge, an independent game studio. Plain HTML, CSS and JavaScript:
 
 ## Pages
 - `index.html`: home (hero, games, latest devlog entries)
+- `project-1.html`, `project-2.html`: one page per unnamed project
 - `devlog.html`: all devlog entries, filterable by game
 - `about.html`: about the studio
 
@@ -12,7 +13,7 @@ Website of NumForge, an independent game studio. Plain HTML, CSS and JavaScript:
 - **Colours** are the variables at the top of `css/style.css` (`--acc` and its two neighbouring hues `--h2` and `--h3`). The 3D background reads the same colours.
 - **3D background** is `js/space.js` (three.js).
 - **Art** lives in `media/`. Videos need a matching poster image.
-- After changing CSS or JS, bump the `?v=` number in the three HTML files so visitors don't get a cached old copy.
+- After changing CSS or JS, bump the `?v=` number in all the HTML files so visitors don't get a cached old copy.
 
 ## Run locally
 ```
@@ -21,7 +22,8 @@ python3 -m http.server
 then open http://localhost:8000.
 
 ## Hosting
-GitHub Pages: Settings > Pages > Deploy from branch `main`, folder `/ (root)`. Needs the repository to be public (or a paid GitHub plan).
+GitHub Pages serves the `main` branch at https://numforge.games (the domain is set in `CNAME`). Every push to `main`
+publishes the site again; the Actions tab shows a "pages build and deployment" run for each one.
 
 ## Hidden content
 
