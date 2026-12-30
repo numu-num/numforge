@@ -4,7 +4,7 @@
   const $ = (s, r = document) => r.querySelector(s);
   const get = path => path.split('.').reduce((o, k) => o && o[k], SITE);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const titleOf = g => g.title || 'project ' + (SITE.games.indexOf(g) + 1);
+  const titleOf = g => g.title || 'project' + (SITE.games.length > 1 ? ' ' + (SITE.games.indexOf(g) + 1) : '');
   const gameName = id => { const g = SITE.games.find(g => g.id === id); return g ? titleOf(g) : id; };
 
   // everything below is drawn twice at most: first locked (no details), then again once the password is typed

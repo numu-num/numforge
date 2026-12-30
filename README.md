@@ -4,7 +4,7 @@ Website of NumForge, an independent game studio. Plain HTML, CSS and JavaScript:
 
 ## Pages
 - `index.html`: home (hero, games, latest devlog entries)
-- `project-1.html`, `project-2.html`: one page per unnamed project
+- `project-1.html`: the page of the unnamed project
 - `devlog.html`: all devlog entries, filterable by game
 - `about.html`: about the studio
 
@@ -27,11 +27,12 @@ publishes the site again; the Actions tab shows a "pages build and deployment" r
 
 ## Hidden content
 
-Nothing about the games is public: no names, details, art or media. The site shows blurred "Hidden" boxes
-instead. `vault/data.js` is an empty stand-in, so there is no password field either.
+The name, details, art and devlog entries of the game are not readable without the password. The site shows blurred "Hidden" boxes and a password
+field instead, and `vault/` only holds encrypted (scrambled) files with random names.
 
-To show details behind a password again, put them in a private `private/` folder (`private/secret.json` +
-`private/media/`, which `.gitignore` keeps out of git), run `node tools/lock.mjs`, type a password, and commit the
-new `vault/` folder. Each item in `secret.json` adds details to the item with the same `id` in `content.js`.
+To change the locked content, edit the private `private/` folder (`private/secret.json` + `private/media/`, which
+`.gitignore` keeps out of git), run `node tools/lock.mjs`, type the password, and commit the new `vault/` folder.
+Each item in `secret.json` adds details to the item with the same `id` in `content.js`.
+Never write names or details of the project in this repository, commit messages or pull requests.
 
 AI crawlers are also turned away by `robots.txt` at the root of this site (numforge.games).
